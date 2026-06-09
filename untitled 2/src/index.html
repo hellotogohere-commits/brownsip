@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Vegali Kocheee</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out;
+        }
+
+        /* Glassmorphism card container to overlay on images elegantly */
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 450px;
+            width: 90%;
+            overflow: hidden;
+            box-sizing: border-box;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+        }
+
+        .content-padding {
+            padding: 30px;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .game-section {
+            margin-top: 25px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed #ff7096;
+        }
+
+        button {
+            background: #ff477e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            background: #ff0a54;
+            transform: scale(1.05);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* --- WORD SEARCH STYLES --- */
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px auto;
+            max-width: 240px;
+        }
+
+        .grid-cell {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #fff;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            user-select: none;
+        }
+
+        .grid-cell.selected {
+            background: #ff477e;
+            border-color: #ff0a54;
+            transform: scale(1.05);
+        }
+
+        /* --- HANGMAN STYLES --- */
+        .hangman-display {
+            font-size: 2rem;
+            letter-spacing: 12px;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #ffb3c6;
+        }
+
+        .keyboard {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .key {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid #fff;
+            color: white;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .key.used {
+            background: rgba(0,0,0,0.4);
+            color: #888;
+            border-color: #555;
+            cursor: not-allowed;
+        }
+
+        /* --- CAKE STYLES --- */
+        .cake-container {
+            margin-top: 20px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cake-emoji {
+            font-size: 100px;
+            transition: transform 0.5s ease;
+        }
+
+        .knife-emoji {
+            font-size: 40px;
+            position: absolute;
+            top: -20px;
+            right: 20%;
+            transform: rotate(-45deg);
+            transition: 0.5s ease;
+        }
+
+        .cut-effect {
+            animation: cutCake 0.5s ease forward;
+        }
+
+        @keyframes cutCake {
+            0% { transform: translate(0, 0) rotate(-45deg); }
+            50% { transform: translate(-30px, 40px) rotate(-90deg); }
+            100% { transform: translate(-30px, 40px) rotate(-90deg); opacity: 0; }
+        }
+
+        .error-msg {
+            color: #ffb3c6;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .confetti {
+            font-size: 2.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="game-box">
+        
+        <div id="level-0">
+            <div class="content-padding">
+                <h1>Happy Birthday, Vegali kochee 😍</h1>
+                <p>nerittu kandu wishes parayathente nalla vishmam ond ennalum saramilla itha njn thanne onadakiya oru sammanam!</p>
+                <p style="font-size: 0.9rem; color: #ffb3c6;">But wait... chumma aggu sammanam tharan pattilla so sammanam kittanel njn tharunna games ജയിക്കണം..</p>
+                
+                <button onclick="startWordSearch()" class="unlock-btn">OK 👍</button>
+            </div>
+        </div>
+
+        <div id="level-1" class="hidden">
+            <div class="content-padding">
+                <h3>Round 01: Word Search 🔍</h3>
+                <p><strong>"Ninne relate cheyyan pattunna oru word ithil ond. Kandupidi"</strong></p>
+                
+                <div class="game-section">
+                    <div class="word-grid">
+                        <div class="grid-cell" onclick="selectLetter(this, 'A')">A</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'D')">D</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'X')">X</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'P')">P</div>
+                        
+                        <div class="grid-cell" onclick="selectLetter(this, 'K')">K</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'O')">O</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'L')">L</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'W')">W</div>
+                        
+                        <div class="grid-cell" onclick="selectLetter(this, 'M')">M</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'J')">J</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'I')">I</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'B')">B</div>
+                        
+                        <div class="grid-cell" onclick="selectLetter(this, 'Y')">Y</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'Z')">Z</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'R')">R</div>
+                        <div class="grid-cell" onclick="selectLetter(this, 'V')">V</div>
+                    </div>
+                    
+                    <p style="font-size: 1.1rem;">Selected: <span id="current-word" style="color: #ff477e; font-weight:bold;">...</span></p>
+                    <button onclick="clearSelection()">Clear Selection ↩️</button>
+                    <p id="word-error" class="error-msg hidden">Keep searching! Click letters in order to spell the word. ❤️</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="level-2" class="hidden">
+            <div class="content-padding">
+                <h3>Round 02: Hangman 😵</h3>
+                <p><strong>"Ninakku isttapetta Sadhanam"</strong></p>
+                
+                <div class="game-section">
+                    <div class="hangman-display" id="hangman-display">_ _ _ _ _</div>
+                    <p style="font-size:0.85rem; color:#ffb3c6;">Tries left: <span id="lives-count">6</span></p>
+                    
+                    <div class="keyboard" id="keyboard">
+                        </div>
+                    <p id="hangman-error" class="error-msg hidden">Wrong guess! Try another letter. 😜</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="level-3" class="hidden">
+            <div class="content-padding">
+                <h1>Everything Unlocked! 🎉</h1>
+                <p>Nee ellam correct aayi kandupidichu! You are brilliant! 😘</p>
+                <p>Ini nammude bday cake cut cheyyam! Click on the cake or the knife to cut it!</p>
+                <div class="cake-container" onclick="cutCake()">
+                    <div class="knife-emoji" id="knife">🔪</div>
+                    <div class="cake-emoji" id="cake">🎂</div>
+                </div>
+                <p style="color: #ff477e; font-weight: bold; margin-top: 15px;" id="cut-instruction">Click cake to cut!</p>
+            </div>
+        </div>
+
+        <div id="level-4" class="hidden">
+            <div class="content-padding">
+                <div class="confetti">🥳🎈🎉💖</div>
+                <h1>Yaaay! Happy Birthday!</h1>
+                <p style="font-size: 1.3rem; font-weight: bold; color: #ff477e;">Muttathe kalyani, ente chakkara Vegali! 😘</p>
+                <p>Nee ente jeevithathilekku vannathil njan rathriyum pakalum nanni parayunnu. Ee varsham ninte ella swapnangalum saphalamakatte.</p>
+                <p><strong>I love you more than words can say! Forever & Always. 👑❤️</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize background image sequence smoothly 
+        window.onload = function() {
+            document.body.style.backgroundImage = "url('1.jpeg')";
+        }
+
+        /* --- GAME 1: WORD SEARCH LOGIC --- */
+        let chosenLetters = [];
+        let compiledString = "";
+
+        function startWordSearch() {
+            document.getElementById('level-0').classList.add('hidden');
+            document.getElementById('level-1').classList.remove('hidden');
+            // Background stays 1.jpeg for Word Search
+        }
+
+        function selectLetter(element, char) {
+            if (!element.classList.contains('selected')) {
+                element.classList.add('selected');
+                chosenLetters.push(char);
+                compiledString = chosenLetters.join("");
+                document.getElementById('current-word').innerText = compiledString;
+                
+                // Track matches
+                if (compiledString === "DOJI") {
+                    document.getElementById('word-error').classList.add('hidden');
+                    setTimeout(() => {
+                        document.getElementById('level-1').classList.add('hidden');
+                        startHangman();
+                    }, 600);
+                } else if (compiledString.length >= 4) {
+                    document.getElementById('word-error').classList.remove('hidden');
+                }
+            }
+        }
+
+        function clearSelection() {
+            chosenLetters = [];
+            compiledString = "";
+            document.getElementById('current-word').innerText = "...";
+            document.getElementById('word-error').classList.add('hidden');
+            document.querySelectorAll('.grid-cell').forEach(cell => cell.classList.remove('selected'));
+        }
+
+        /* --- GAME 2: HANGMAN LOGIC --- */
+        const targetWord = "MOMOS";
+        let trackingState = ["_", "_", "_", "_", "_"];
+        let remainingAttempts = 6;
+
+        function startHangman() {
+            // Swap background screen to 2.jpeg for the second dynamic layer
+            document.body.style.backgroundImage = "url('2.jpeg')";
+            document.getElementById('level-2').classList.remove('hidden');
+            
+            // Build alphabetic choice options
+            const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const kbContainer = document.getElementById('keyboard');
+            kbContainer.innerHTML = "";
+            
+            letters.split("").forEach(l => {
+                let btn = document.createElement('button');
+                btn.innerText = l;
+                btn.className = "key";
+                btn.onclick = () => registerGuess(btn, l);
+                kbContainer.appendChild(btn);
+            });
+        }
+
+        function registerGuess(btnElement, alphabeticalChar) {
+            if (btnElement.classList.contains('used')) return;
+            btnElement.classList.add('used');
+            
+            if (targetWord.includes(alphabeticalChar)) {
+                document.getElementById('hangman-error').classList.add('hidden');
+                for (let i = 0; i < targetWord.length; i++) {
+                    if (targetWord[i] === alphabeticalChar) {
+                        trackingState[i] = alphabeticalChar;
+                    }
+                }
+                document.getElementById('hangman-display').innerText = trackingState.join(" ");
+                
+                // Win validation state
+                if (!trackingState.includes("_")) {
+                    setTimeout(() => {
+                        document.getElementById('level-2').classList.add('hidden');
+                        // Advance and swap to third layer style state
+                        document.body.style.backgroundImage = "radial-gradient(circle, #ffc2d1 0%, #ffe5ec 100%)";
+                        document.getElementById('level-3').classList.remove('hidden');
+                    }, 800);
+                }
+            } else {
+                remainingAttempts--;
+                document.getElementById('lives-count').innerText = remainingAttempts;
+                document.getElementById('hangman-error').classList.remove('hidden');
+                if (remainingAttempts <= 0) {
+                    alert("Onnude sremikku koche! Resetting this round.");
+                    trackingState = ["_", "_", "_", "_", "_"];
+                    remainingAttempts = 6;
+                    document.getElementById('hangman-display').innerText = trackingState.join(" ");
+                    document.getElementById('lives-count').innerText = remainingAttempts;
+                    document.querySelectorAll('.key').forEach(k => k.classList.remove('used'));
+                }
+            }
+        }
+
+        /* --- FINAL CELEBRATION LOGIC --- */
+        function cutCake() {
+            const knife = document.getElementById('knife');
+            const cake = document.getElementById('cake');
+            const instruction = document.getElementById('cut-instruction');
+            
+            knife.classList.add('cut-effect');
+            setTimeout(() => {
+                cake.innerHTML = "🍰✨🍰";
+                instruction.innerHTML = "Aww! You cut the cake! 🍰❤️";
+                setTimeout(() => {
+                    document.getElementById('level-3').classList.add('hidden');
+                    document.getElementById('level-4').classList.remove('hidden');
+                }, 1500);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
